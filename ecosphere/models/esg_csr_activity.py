@@ -30,6 +30,11 @@ class EsgCsrActivity(models.Model):
         compute='_compute_participant_count', string='# Participants')
     active = fields.Boolean(default=True)
 
+    _points_positive = models.Constraint(
+        'CHECK(points >= 0)',
+        'CSR activity points cannot be negative.',
+    )
+
     @api.depends('participant_ids')
     def _compute_participant_count(self):
         for activity in self:
