@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_esg_summary" model="ir.actions.report">
+        <field name="name">ESG Summary Report</field>
+        <field name="model">esg.department.score</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ecosphere.report_esg_summary</field>
+        <field name="report_file">ecosphere.report_esg_summary</field>
+        <field name="binding_model_id" ref="model_esg_department_score"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>
