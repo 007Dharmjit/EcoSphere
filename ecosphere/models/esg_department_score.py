@@ -33,11 +33,23 @@ class EsgDepartmentScore(models.Model):
     # ------------------------------------------------------------------
     @api.model
     def _get_weights(self):
-        """Return the configured (env, social, gov) weights as fractions of 1."""
+        """Return the configured (env, social, gov) weights as fractions of 1.
+
+        Falls back to the 40/30/30 defaults if a parameter is missing or was
+        somehow set to a non-numeric value, so scoring never crashes on bad
+        configuration.
+        """
         get = self.env['ir.config_parameter'].sudo().get_param
-        env_w = float(get('ecosphere.weight_env', 40))
-        soc_w = float(get('ecosphere.weight_social', 30))
-        gov_w = float(get('ecosphere.weight_gov', 30))
+
+        def _num(key, default):
+            try:
+                return float(get(key, default))
+            except (TypeError, ValueError):
+                return float(default)
+
+        env_w = _num('ecosphere.weight_env', 40)
+        soc_w = _num('ecosphere.weight_social', 30)
+        gov_w = _num('ecosphere.weight_gov', 30)
         total = env_w + soc_w + gov_w or 100.0
         return env_w / total, soc_w / total, gov_w / total
 
