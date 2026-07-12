@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_esg" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.esg</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="EcoSphere" name="ecosphere" logo="/ecosphere/static/description/icon.png">
+                    <block title="Business Rules" name="esg_rules">
+                        <setting string="Auto Emission Calculation"
+                                 help="Auto-create carbon transactions from purchases, expenses and fleet logs.">
+                            <field name="esg_auto_emission_calc"/>
+                        </setting>
+                        <setting string="Require Evidence for Approval"
+                                 help="Block approval of a participation that has no proof attached.">
+                            <field name="esg_evidence_required"/>
+                        </setting>
+                        <setting string="Auto-Award Badges"
+                                 help="Assign badges automatically when the unlock rule is satisfied.">
+                            <field name="esg_badge_auto_award"/>
+                        </setting>
+                    </block>
+                    <block title="Scoring Weights (must sum to 100)" name="esg_weights">
+                        <setting string="Environmental Weight (%)">
+                            <field name="esg_weight_env"/>
+                        </setting>
+                        <setting string="Social Weight (%)">
+                            <field name="esg_weight_social"/>
+                        </setting>
+                        <setting string="Governance Weight (%)">
+                            <field name="esg_weight_gov"/>
+                        </setting>
+                    </block>
+                    <block title="Notifications" name="esg_notifications">
+                        <setting string="New Compliance Issues">
+                            <field name="esg_notify_compliance"/>
+                        </setting>
+                        <setting string="Approval Decisions">
+                            <field name="esg_notify_participation"/>
+                        </setting>
+                        <setting string="Badge Unlocks">
+                            <field name="esg_notify_badge"/>
+                        </setting>
+                        <setting string="Policy Acknowledgement Reminders">
+                            <field name="esg_notify_policy"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_esg_config_settings" model="ir.actions.act_window">
+        <field name="name">ESG Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'ecosphere'}</field>
+    </record>
+
+</odoo>
