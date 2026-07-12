@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="module_category_ecosphere" model="ir.module.category">
+        <field name="name">EcoSphere ESG</field>
+        <field name="description">Environmental, Social and Governance management</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="res_groups_privilege_ecosphere" model="res.groups.privilege">
+        <field name="name">EcoSphere ESG</field>
+        <field name="sequence">20</field>
+        <field name="category_id" ref="module_category_ecosphere"/>
+    </record>
+
+    <record id="group_ecosphere_employee" model="res.groups">
+        <field name="name">Employee</field>
+        <field name="privilege_id" ref="res_groups_privilege_ecosphere"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Can join CSR activities and challenges, redeem rewards,
+            acknowledge policies and view own participations and badges.</field>
+    </record>
+
+    <record id="group_ecosphere_manager" model="res.groups">
+        <field name="name">ESG Manager</field>
+        <field name="privilege_id" ref="res_groups_privilege_ecosphere"/>
+        <field name="implied_ids" eval="[(4, ref('group_ecosphere_employee'))]"/>
+        <field name="comment">Approves participations, manages CSR activities,
+            challenges, audits, compliance issues, goals and emission factors.</field>
+    </record>
+
+    <record id="group_ecosphere_admin" model="res.groups">
+        <field name="name">ESG Administrator</field>
+        <field name="privilege_id" ref="res_groups_privilege_ecosphere"/>
+        <field name="implied_ids" eval="[(4, ref('group_ecosphere_manager'))]"/>
+        <field name="comment">Full configuration: settings, weights, badges,
+            rewards and departments.</field>
+    </record>
+
+</odoo>
