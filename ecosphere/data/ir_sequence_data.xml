@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="seq_esg_carbon_transaction" model="ir.sequence">
+            <field name="name">ESG Carbon Transaction</field>
+            <field name="code">esg.carbon.transaction</field>
+            <field name="prefix">CT-</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_esg_audit" model="ir.sequence">
+            <field name="name">ESG Audit</field>
+            <field name="code">esg.audit</field>
+            <field name="prefix">AUD-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_esg_compliance_issue" model="ir.sequence">
+            <field name="name">ESG Compliance Issue</field>
+            <field name="code">esg.compliance.issue</field>
+            <field name="prefix">CI-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+    </data>
+</odoo>

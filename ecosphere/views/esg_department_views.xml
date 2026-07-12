@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_esg_department_list" model="ir.ui.view">
+        <field name="name">esg.department.list</field>
+        <field name="model">esg.department</field>
+        <field name="arch" type="xml">
+            <list string="Departments">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="parent_id"/>
+                <field name="head_id"/>
+                <field name="employee_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_esg_department_form" model="ir.ui.view">
+        <field name="name">esg.department.form</field>
+        <field name="model">esg.department</field>
+        <field name="arch" type="xml">
+            <form string="Department">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Department name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="parent_id"/>
+                            <field name="head_id"/>
+                        </group>
+                        <group>
+                            <field name="hr_department_id"/>
+                            <field name="employee_count"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_esg_department" model="ir.actions.act_window">
+        <field name="name">Departments</field>
+        <field name="res_model">esg.department</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first ESG department</p>
+            <p>Departments are the ownership unit for ESG scoring.</p>
+        </field>
+    </record>
+
+</odoo>
