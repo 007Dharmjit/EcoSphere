@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_esg_reward_list" model="ir.ui.view">
+        <field name="name">esg.reward.list</field>
+        <field name="model">esg.reward</field>
+        <field name="arch" type="xml">
+            <list string="Rewards">
+                <field name="name"/>
+                <field name="points_required"/>
+                <field name="stock_qty"/>
+                <field name="available" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_esg_reward_form" model="ir.ui.view">
+        <field name="name">esg.reward.form</field>
+        <field name="model">esg.reward</field>
+        <field name="arch" type="xml">
+            <form string="Reward">
+                <header>
+                    <button name="action_redeem" type="object" string="Redeem"
+                            class="btn-primary" invisible="not available"/>
+                </header>
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Reward name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="points_required"/>
+                            <field name="stock_qty"/>
+                        </group>
+                        <group>
+                            <field name="available"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_esg_reward_kanban" model="ir.ui.view">
+        <field name="name">esg.reward.kanban</field>
+        <field name="model">esg.reward</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="available"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click text-center">
+                            <field name="image" widget="image" class="o_image_64_cover"/>
+                            <strong class="d-block mt-2"><field name="name"/></strong>
+                            <div class="text-muted"><field name="description"/></div>
+                            <div class="mt-2">
+                                <span class="badge text-bg-success"><field name="points_required"/> pts</span>
+                                <span class="badge text-bg-secondary">Stock: <field name="stock_qty"/></span>
+                            </div>
+                            <button name="action_redeem" type="object"
+                                    class="btn btn-primary btn-sm mt-2"
+                                    t-if="record.available.raw_value">
+                                Redeem
+                            </button>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_esg_reward" model="ir.actions.act_window">
+        <field name="name">Rewards</field>
+        <field name="res_model">esg.reward</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+    <!-- Employee self-service: Rewards Catalog -->
+    <record id="action_esg_reward_catalog" model="ir.actions.act_window">
+        <field name="name">Rewards Catalog</field>
+        <field name="res_model">esg.reward</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('active', '=', True)]</field>
+    </record>
+
+</odoo>
