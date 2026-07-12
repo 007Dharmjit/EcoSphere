@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_esg_badge_list" model="ir.ui.view">
+        <field name="name">esg.badge.list</field>
+        <field name="model">esg.badge</field>
+        <field name="arch" type="xml">
+            <list string="Badges">
+                <field name="name"/>
+                <field name="rule_type"/>
+                <field name="rule_value"/>
+                <field name="holder_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_esg_badge_form" model="ir.ui.view">
+        <field name="name">esg.badge.form</field>
+        <field name="model">esg.badge</field>
+        <field name="arch" type="xml">
+            <form string="Badge">
+                <sheet>
+                    <field name="icon" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Badge name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="rule_type"/>
+                            <field name="rule_value"/>
+                        </group>
+                        <group>
+                            <field name="holder_count"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1"/>
+                    </group>
+                    <group string="Awarded To">
+                        <field name="employee_ids" nolabel="1" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_esg_badge_kanban" model="ir.ui.view">
+        <field name="name">esg.badge.kanban</field>
+        <field name="model">esg.badge</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click text-center">
+                            <field name="icon" widget="image" class="o_image_64_cover"/>
+                            <strong class="d-block mt-2"><field name="name"/></strong>
+                            <span class="text-muted"><field name="description"/></span>
+                            <div class="mt-1">
+                                <span class="badge text-bg-info"><field name="holder_count"/> holders</span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_esg_badge" model="ir.actions.act_window">
+        <field name="name">Badges</field>
+        <field name="res_model">esg.badge</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+</odoo>
