@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_esg_participation_list" model="ir.ui.view">
+        <field name="name">esg.participation.list</field>
+        <field name="model">esg.participation</field>
+        <field name="arch" type="xml">
+            <list string="Participations">
+                <field name="employee_id"/>
+                <field name="activity_id"/>
+                <field name="department_id"/>
+                <field name="points_earned"/>
+                <field name="completion_date"/>
+                <field name="approval_status" widget="badge"
+                       decoration-success="approval_status == 'approved'"
+                       decoration-danger="approval_status == 'rejected'"
+                       decoration-warning="approval_status == 'pending'"/>
+                <button name="action_approve" type="object" string="Approve"
+                        icon="fa-check" invisible="approval_status == 'approved'"
+                        groups="ecosphere.group_ecosphere_manager"/>
+                <button name="action_reject" type="object" string="Reject"
+                        icon="fa-times" invisible="approval_status == 'rejected'"
+                        groups="ecosphere.group_ecosphere_manager"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_esg_participation_form" model="ir.ui.view">
+        <field name="name">esg.participation.form</field>
+        <field name="model">esg.participation</field>
+        <field name="arch" type="xml">
+            <form string="Participation">
+                <header>
+                    <button name="action_approve" type="object" string="Approve"
+                            class="btn-primary" invisible="approval_status == 'approved'"
+                            groups="ecosphere.group_ecosphere_manager"/>
+                    <button name="action_reject" type="object" string="Reject"
+                            invisible="approval_status == 'rejected'"
+                            groups="ecosphere.group_ecosphere_manager"/>
+                    <button name="action_reset_pending" type="object" string="Reset to Pending"
+                            invisible="approval_status == 'pending'"
+                            groups="ecosphere.group_ecosphere_manager"/>
+                    <field name="approval_status" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="activity_id"/>
+                            <field name="department_id"/>
+                        </group>
+                        <group>
+                            <field name="points_earned"/>
+                            <field name="completion_date"/>
+                        </group>
+                    </group>
+                    <group string="Proof">
+                        <field name="proof" filename="proof_filename"/>
+                        <field name="proof_filename" invisible="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_esg_participation_search" model="ir.ui.view">
+        <field name="name">esg.participation.search</field>
+        <field name="model">esg.participation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="activity_id"/>
+                <filter name="pending" string="Pending" domain="[('approval_status', '=', 'pending')]"/>
+                <filter name="approved" string="Approved" domain="[('approval_status', '=', 'approved')]"/>
+                <group>
+                    <filter name="group_status" string="Approval" context="{'group_by': 'approval_status'}"/>
+                    <filter name="group_department" string="Department" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_activity" string="Activity" context="{'group_by': 'activity_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_esg_participation_pivot" model="ir.ui.view">
+        <field name="name">esg.participation.pivot</field>
+        <field name="model">esg.participation</field>
+        <field name="arch" type="xml">
+            <pivot string="Participation Analysis">
+                <field name="department_id" type="row"/>
+                <field name="approval_status" type="col"/>
+                <field name="points_earned" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_esg_participation" model="ir.actions.act_window">
+        <field name="name">Participations</field>
+        <field name="res_model">esg.participation</field>
+        <field name="view_mode">list,form,pivot</field>
+    </record>
+
+    <record id="action_esg_participation_analysis" model="ir.actions.act_window">
+        <field name="name">Participation Analysis</field>
+        <field name="res_model">esg.participation</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="context">{'search_default_group_department': 1}</field>
+    </record>
+
+    <!-- Employee self-service: My Participations -->
+    <record id="action_esg_my_participation" model="ir.actions.act_window">
+        <field name="name">My Participations</field>
+        <field name="res_model">esg.participation</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('employee_id.user_id', '=', uid)]</field>
+    </record>
+
+</odoo>

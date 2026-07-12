@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_esg_csr_activity_list" model="ir.ui.view">
+        <field name="name">esg.csr.activity.list</field>
+        <field name="model">esg.csr.activity</field>
+        <field name="arch" type="xml">
+            <list string="CSR Activities">
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="department_id"/>
+                <field name="date"/>
+                <field name="points"/>
+                <field name="participant_count"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'closed'"
+                       decoration-warning="state == 'open'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_esg_csr_activity_form" model="ir.ui.view">
+        <field name="name">esg.csr.activity.form</field>
+        <field name="model">esg.csr.activity</field>
+        <field name="arch" type="xml">
+            <form string="CSR Activity">
+                <header>
+                    <button name="action_open" type="object" string="Open for Participation"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_close" type="object" string="Close"
+                            invisible="state != 'open'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state in ('closed', 'cancelled')"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft"
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,open,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Activity name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="category_id"/>
+                            <field name="department_id"/>
+                            <field name="date"/>
+                        </group>
+                        <group>
+                            <field name="location"/>
+                            <field name="points"/>
+                            <field name="participant_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description"/>
+                        </page>
+                        <page string="Participants">
+                            <field name="participant_ids">
+                                <list editable="bottom">
+                                    <field name="employee_id"/>
+                                    <field name="approval_status" widget="badge"/>
+                                    <field name="points_earned"/>
+                                    <field name="completion_date"/>
+                                    <button name="action_approve" type="object" string="Approve"
+                                            icon="fa-check" invisible="approval_status == 'approved'"/>
+                                    <button name="action_reject" type="object" string="Reject"
+                                            icon="fa-times" invisible="approval_status == 'rejected'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_esg_csr_activity_calendar" model="ir.ui.view">
+        <field name="name">esg.csr.activity.calendar</field>
+        <field name="model">esg.csr.activity</field>
+        <field name="arch" type="xml">
+            <calendar string="CSR Activities" date_start="date" color="category_id" mode="month">
+                <field name="name"/>
+                <field name="department_id"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="action_esg_csr_activity" model="ir.actions.act_window">
+        <field name="name">CSR Activities</field>
+        <field name="res_model">esg.csr.activity</field>
+        <field name="view_mode">list,form,calendar</field>
+    </record>
+
+</odoo>
