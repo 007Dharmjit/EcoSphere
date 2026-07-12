@@ -1,0 +1,160 @@
+.o_esg_dashboard {
+    --esg-green: #2e7d32;
+    --esg-green-light: #e8f5e9;
+    padding: 1.5rem;
+    background: #f6f8f6;
+    height: 100%;
+    overflow: auto;
+
+    .o_esg_loading {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4rem;
+        color: var(--esg-green);
+    }
+
+    .o_esg_header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.25rem;
+
+        h1 {
+            margin: 0;
+            color: var(--esg-green);
+            font-weight: 700;
+        }
+        .o_esg_period {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+    }
+
+    // --- Top row ---
+    .o_esg_top {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+    }
+
+    .o_esg_gauge_card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 1rem 1.5rem;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex: 1 1 320px;
+    }
+    .o_esg_gauge {
+        width: 120px;
+        height: 120px;
+
+        .o_esg_gauge_bg {
+            fill: none;
+            stroke: #e9ecef;
+            stroke-width: 12;
+        }
+        .o_esg_gauge_fg {
+            fill: none;
+            stroke-width: 12;
+            stroke-linecap: round;
+            transform: rotate(-90deg);
+            transform-origin: 60px 60px;
+            transition: stroke-dashoffset 0.6s ease;
+        }
+        .o_esg_gauge_value {
+            font-size: 30px;
+            font-weight: 700;
+            text-anchor: middle;
+        }
+        .o_esg_gauge_label {
+            font-size: 12px;
+            fill: #6c757d;
+            text-anchor: middle;
+        }
+    }
+
+    .o_esg_pillars {
+        display: flex;
+        gap: 1rem;
+        flex: 2 1 420px;
+    }
+    .o_esg_pillar {
+        background: #fff;
+        border-radius: 12px;
+        padding: 1rem;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        border-top: 4px solid var(--esg-green);
+
+        &.o_esg_soc { border-top-color: #1565c0; }
+        &.o_esg_gov { border-top-color: #6a1b9a; }
+
+        .o_esg_pillar_name { color: #6c757d; font-size: 0.85rem; }
+        .o_esg_pillar_value { font-size: 2rem; font-weight: 700; line-height: 1.1; }
+        .o_esg_bar {
+            height: 6px;
+            background: #e9ecef;
+            border-radius: 3px;
+            margin-top: auto;
+            overflow: hidden;
+        }
+        .o_esg_bar_fill {
+            height: 100%;
+            background: var(--esg-green);
+            transition: width 0.6s ease;
+        }
+        &.o_esg_soc .o_esg_bar_fill { background: #1565c0; }
+        &.o_esg_gov .o_esg_bar_fill { background: #6a1b9a; }
+    }
+
+    // --- Count cards ---
+    .o_esg_counts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+    .o_esg_count {
+        background: #fff;
+        border-radius: 12px;
+        padding: 1rem 1.25rem;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        display: flex;
+        flex-direction: column;
+
+        .o_esg_count_value { font-size: 1.8rem; font-weight: 700; color: var(--esg-green); }
+        .o_esg_count_label { color: #6c757d; font-size: 0.85rem; }
+    }
+    .o_esg_clickable { cursor: pointer; transition: transform 0.15s ease; }
+    .o_esg_clickable:hover { transform: translateY(-2px); }
+
+    // --- Tables ---
+    .o_esg_tables {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+        gap: 1rem;
+    }
+    .o_esg_table_card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 1rem 1.25rem;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .o_esg_table_head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        h2 { font-size: 1.1rem; margin: 0; color: var(--esg-green); }
+    }
+    .o_esg_table {
+        margin-top: 0.5rem;
+        thead th { background: var(--esg-green-light); color: #33691e; }
+    }
+}

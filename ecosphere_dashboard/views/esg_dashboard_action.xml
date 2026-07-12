@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_esg_dashboard" model="ir.actions.client">
+        <field name="name">ESG Dashboard</field>
+        <field name="tag">esg_dashboard</field>
+    </record>
+
+    <!-- Dashboard sits at the top of the EcoSphere app menu (defined in core). -->
+    <menuitem id="menu_esg_dashboard" name="Dashboard"
+              parent="ecosphere.menu_ecosphere_root"
+              action="action_esg_dashboard" sequence="1"
+              groups="ecosphere.group_ecosphere_manager"/>
+
+</odoo>

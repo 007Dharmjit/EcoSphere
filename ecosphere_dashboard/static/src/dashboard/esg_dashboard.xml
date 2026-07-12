@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="ecosphere_dashboard.EsgDashboard">
+        <div class="o_esg_dashboard">
+
+            <div t-if="state.loading" class="o_esg_loading">
+                <i class="fa fa-spinner fa-spin fa-2x" title="Loading" role="img" aria-label="Loading"/>
+                <span class="ms-2">Loading ESG data…</span>
+            </div>
+
+            <div t-else="" class="o_esg_body">
+
+                <!-- Header -->
+                <div class="o_esg_header">
+                    <div>
+                        <h1>EcoSphere ESG Dashboard</h1>
+                        <span class="o_esg_period">Period: <t t-out="state.data.period"/></span>
+                    </div>
+                    <button class="btn btn-outline-success" t-on-click="recompute">
+                        <i class="fa fa-refresh me-1" title="Recompute" role="img" aria-label="Recompute"/>
+                        Recompute Scores
+                    </button>
+                </div>
+
+                <!-- Top row: overall gauge + E/S/G averages -->
+                <div class="o_esg_top">
+                    <div class="o_esg_gauge_card">
+                        <svg viewBox="0 0 120 120" class="o_esg_gauge">
+                            <circle cx="60" cy="60" r="52" class="o_esg_gauge_bg"/>
+                            <circle cx="60" cy="60" r="52" class="o_esg_gauge_fg"
+                                    t-att-stroke="scoreColor(state.data.overall_score)"
+                                    t-att-stroke-dasharray="circumference"
+                                    t-att-stroke-dashoffset="gaugeOffset(state.data.overall_score)"/>
+                            <text x="60" y="58" class="o_esg_gauge_value"
+                                  t-att-fill="scoreColor(state.data.overall_score)">
+                                <t t-out="state.data.overall_score"/>
+                            </text>
+                            <text x="60" y="76" class="o_esg_gauge_label">/ 100</text>
+                        </svg>
+                        <div class="o_esg_gauge_caption">
+                            <strong>Overall ESG Score</strong>
+                            <div class="text-muted">
+                                Weights: E <t t-out="state.data.weights.environmental"/>% /
+                                S <t t-out="state.data.weights.social"/>% /
+                                G <t t-out="state.data.weights.governance"/>%
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="o_esg_pillars">
+                        <div class="o_esg_pillar o_esg_env">
+                            <span class="o_esg_pillar_name">Environmental</span>
+                            <span class="o_esg_pillar_value"><t t-out="state.data.averages.environmental"/></span>
+                            <div class="o_esg_bar"><div class="o_esg_bar_fill"
+                                 t-att-style="'width:' + state.data.averages.environmental + '%'"/></div>
+                        </div>
+                        <div class="o_esg_pillar o_esg_soc">
+                            <span class="o_esg_pillar_name">Social</span>
+                            <span class="o_esg_pillar_value"><t t-out="state.data.averages.social"/></span>
+                            <div class="o_esg_bar"><div class="o_esg_bar_fill"
+                                 t-att-style="'width:' + state.data.averages.social + '%'"/></div>
+                        </div>
+                        <div class="o_esg_pillar o_esg_gov">
+                            <span class="o_esg_pillar_name">Governance</span>
+                            <span class="o_esg_pillar_value"><t t-out="state.data.averages.governance"/></span>
+                            <div class="o_esg_bar"><div class="o_esg_bar_fill"
+                                 t-att-style="'width:' + state.data.averages.governance + '%'"/></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Count cards -->
+                <div class="o_esg_counts">
+                    <div class="o_esg_count o_esg_clickable" t-on-click="openIssues">
+                        <span class="o_esg_count_value"><t t-out="state.data.counts.open_issues"/></span>
+                        <span class="o_esg_count_label">Open Compliance Issues</span>
+                    </div>
+                    <div class="o_esg_count o_esg_clickable" t-on-click="openChallenges">
+                        <span class="o_esg_count_value"><t t-out="state.data.counts.active_challenges"/></span>
+                        <span class="o_esg_count_label">Active Challenges</span>
+                    </div>
+                    <div class="o_esg_count">
+                        <span class="o_esg_count_value"><t t-out="state.data.counts.csr_this_month"/></span>
+                        <span class="o_esg_count_label">CSR Activities (Month)</span>
+                    </div>
+                    <div class="o_esg_count">
+                        <span class="o_esg_count_value"><t t-out="state.data.counts.co2e_month"/></span>
+                        <span class="o_esg_count_label">kg CO₂e (Month)</span>
+                    </div>
+                </div>
+
+                <!-- Leaderboards -->
+                <div class="o_esg_tables">
+                    <div class="o_esg_table_card">
+                        <div class="o_esg_table_head">
+                            <h2>Department Leaderboard</h2>
+                            <button class="btn btn-sm btn-link" t-on-click="openScores">Open</button>
+                        </div>
+                        <table class="table table-sm o_esg_table">
+                            <thead>
+                                <tr>
+                                    <th>#</th><th>Department</th>
+                                    <th class="text-end">E</th><th class="text-end">S</th>
+                                    <th class="text-end">G</th><th class="text-end">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="state.data.departments" t-as="dept" t-key="dept.rank">
+                                    <td><t t-out="dept.rank"/></td>
+                                    <td><t t-out="dept.name"/></td>
+                                    <td class="text-end"><t t-out="dept.environmental"/></td>
+                                    <td class="text-end"><t t-out="dept.social"/></td>
+                                    <td class="text-end"><t t-out="dept.governance"/></td>
+                                    <td class="text-end"><strong><t t-out="dept.total"/></strong></td>
+                                </tr>
+                                <tr t-if="!state.data.departments.length">
+                                    <td colspan="6" class="text-muted text-center">No scores yet — click "Recompute Scores".</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="o_esg_table_card">
+                        <div class="o_esg_table_head">
+                            <h2>Top Employees (XP)</h2>
+                        </div>
+                        <table class="table table-sm o_esg_table">
+                            <thead>
+                                <tr>
+                                    <th>#</th><th>Employee</th><th>Department</th>
+                                    <th class="text-end">XP</th><th class="text-end">Badges</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="state.data.top_employees" t-as="emp" t-key="emp.rank">
+                                    <td><t t-out="emp.rank"/></td>
+                                    <td><t t-out="emp.name"/></td>
+                                    <td><t t-out="emp.department"/></td>
+                                    <td class="text-end"><strong><t t-out="emp.xp"/></strong></td>
+                                    <td class="text-end"><t t-out="emp.badges"/></td>
+                                </tr>
+                                <tr t-if="!state.data.top_employees.length">
+                                    <td colspan="5" class="text-muted text-center">No XP earned yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </t>
+
+</templates>
