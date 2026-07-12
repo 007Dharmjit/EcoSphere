@@ -1,0 +1,588 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ============================================================ -->
+        <!-- Demo users (for testing the three security groups)            -->
+        <!-- Change or remove these on a real deployment (see README).     -->
+        <!-- ============================================================ -->
+        <record id="user_esg_manager" model="res.users">
+            <field name="name">Maya Manager (ESG)</field>
+            <field name="login">esg_manager</field>
+            <field name="password">esg_manager</field>
+            <field name="group_ids" eval="[Command.set([ref('ecosphere.group_ecosphere_manager')])]"/>
+        </record>
+        <record id="user_esg_employee" model="res.users">
+            <field name="name">Evan Employee (ESG)</field>
+            <field name="login">esg_employee</field>
+            <field name="password">esg_employee</field>
+            <field name="group_ids" eval="[Command.set([ref('ecosphere.group_ecosphere_employee')])]"/>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- Departments                                                   -->
+        <!-- ============================================================ -->
+        <record id="dept_ops" model="esg.department">
+            <field name="name">Operations</field>
+            <field name="code">OPS</field>
+        </record>
+        <record id="dept_sales" model="esg.department">
+            <field name="name">Sales</field>
+            <field name="code">SAL</field>
+        </record>
+        <record id="dept_sustain" model="esg.department">
+            <field name="name">Sustainability</field>
+            <field name="code">SUS</field>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- Employees                                                     -->
+        <!-- ============================================================ -->
+        <record id="emp1" model="hr.employee">
+            <field name="name">Alice Green</field>
+            <field name="esg_department_id" ref="dept_ops"/>
+            <field name="user_id" ref="user_esg_employee"/>
+        </record>
+        <record id="emp2" model="hr.employee">
+            <field name="name">Bob Rivers</field>
+            <field name="esg_department_id" ref="dept_ops"/>
+        </record>
+        <record id="emp3" model="hr.employee">
+            <field name="name">Carla Stone</field>
+            <field name="esg_department_id" ref="dept_ops"/>
+        </record>
+        <record id="emp4" model="hr.employee">
+            <field name="name">David Fields</field>
+            <field name="esg_department_id" ref="dept_sales"/>
+        </record>
+        <record id="emp5" model="hr.employee">
+            <field name="name">Elena Woods</field>
+            <field name="esg_department_id" ref="dept_sales"/>
+        </record>
+        <record id="emp6" model="hr.employee">
+            <field name="name">Frank Meadows</field>
+            <field name="esg_department_id" ref="dept_sales"/>
+            <field name="user_id" ref="user_esg_manager"/>
+        </record>
+        <record id="emp7" model="hr.employee">
+            <field name="name">Grace Hill</field>
+            <field name="esg_department_id" ref="dept_sustain"/>
+        </record>
+        <record id="emp8" model="hr.employee">
+            <field name="name">Henry Brook</field>
+            <field name="esg_department_id" ref="dept_sustain"/>
+        </record>
+
+        <!-- Set the department head now that employees exist (forward ref) -->
+        <record id="dept_ops" model="esg.department">
+            <field name="head_id" ref="emp2"/>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- Emission factors                                              -->
+        <!-- ============================================================ -->
+        <record id="ef_purchase" model="esg.emission.factor">
+            <field name="name">Generic Purchased Goods</field>
+            <field name="source_model">purchase</field>
+            <field name="unit">unit</field>
+            <field name="factor_value">5.0</field>
+        </record>
+        <record id="ef_expense" model="esg.emission.factor">
+            <field name="name">Business Expense (spend-based)</field>
+            <field name="source_model">expense</field>
+            <field name="unit">currency</field>
+            <field name="factor_value">0.4</field>
+        </record>
+        <record id="ef_fleet" model="esg.emission.factor">
+            <field name="name">Fleet Fuel (cost-based)</field>
+            <field name="source_model">fleet_fuel</field>
+            <field name="unit">currency</field>
+            <field name="factor_value">2.5</field>
+        </record>
+        <record id="ef_electricity" model="esg.emission.factor">
+            <field name="name">Grid Electricity</field>
+            <field name="source_model">manual</field>
+            <field name="unit">kWh</field>
+            <field name="factor_value">0.45</field>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- Goals                                                         -->
+        <!-- ============================================================ -->
+        <record id="goal_ops_emissions" model="esg.goal">
+            <field name="name">Cut Operations emissions to 800 kg/month</field>
+            <field name="department_id" ref="dept_ops"/>
+            <field name="target_type">reduce_emissions</field>
+            <field name="target_value">800</field>
+            <field name="unit">kg CO₂e</field>
+            <field name="deadline" eval="datetime.today() + relativedelta(months=3)"/>
+            <field name="state">active</field>
+        </record>
+        <record id="goal_sales_csr" model="esg.goal">
+            <field name="name">5 approved CSR participations in Sales</field>
+            <field name="department_id" ref="dept_sales"/>
+            <field name="target_type">csr_participation</field>
+            <field name="target_value">5</field>
+            <field name="unit">participations</field>
+            <field name="deadline" eval="datetime.today() + relativedelta(months=2)"/>
+            <field name="state">active</field>
+        </record>
+        <record id="goal_sustain_compliance" model="esg.goal">
+            <field name="name">Resolve 3 compliance issues</field>
+            <field name="department_id" ref="dept_sustain"/>
+            <field name="target_type">compliance</field>
+            <field name="target_value">3</field>
+            <field name="unit">issues</field>
+            <field name="deadline" eval="datetime.today() + relativedelta(months=1)"/>
+            <field name="state">active</field>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- Policies                                                      -->
+        <!-- ============================================================ -->
+        <record id="policy_env" model="esg.policy">
+            <field name="name">Environmental Sustainability Policy</field>
+            <field name="category">env</field>
+            <field name="requires_acknowledgement">True</field>
+            <field name="effective_date" eval="datetime.today() - relativedelta(months=2)"/>
+        </record>
+        <record id="policy_social" model="esg.policy">
+            <field name="name">Diversity &amp; Inclusion Policy</field>
+            <field name="category">social</field>
+            <field name="requires_acknowledgement">True</field>
+            <field name="effective_date" eval="datetime.today() - relativedelta(months=1)"/>
+        </record>
+        <record id="policy_gov" model="esg.policy">
+            <field name="name">Code of Business Conduct</field>
+            <field name="category">gov</field>
+            <field name="requires_acknowledgement">True</field>
+            <field name="effective_date" eval="datetime.today() - relativedelta(months=3)"/>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- Badges                                                        -->
+        <!-- ============================================================ -->
+        <record id="badge_starter" model="esg.badge">
+            <field name="name">Green Starter</field>
+            <field name="description">Earn your first 50 XP.</field>
+            <field name="rule_type">xp_threshold</field>
+            <field name="rule_value">50</field>
+        </record>
+        <record id="badge_pro" model="esg.badge">
+            <field name="name">Sustainability Pro</field>
+            <field name="description">Reach 150 XP.</field>
+            <field name="rule_type">xp_threshold</field>
+            <field name="rule_value">150</field>
+        </record>
+        <record id="badge_champion" model="esg.badge">
+            <field name="name">ESG Champion</field>
+            <field name="description">Reach 300 XP.</field>
+            <field name="rule_type">xp_threshold</field>
+            <field name="rule_value">300</field>
+        </record>
+        <record id="badge_challenger" model="esg.badge">
+            <field name="name">Triple Challenger</field>
+            <field name="description">Complete 3 challenges.</field>
+            <field name="rule_type">challenge_count</field>
+            <field name="rule_value">3</field>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- Rewards                                                       -->
+        <!-- ============================================================ -->
+        <record id="reward_bottle" model="esg.reward">
+            <field name="name">Reusable Water Bottle</field>
+            <field name="description">Eco-friendly stainless steel bottle.</field>
+            <field name="points_required">50</field>
+            <field name="stock_qty">10</field>
+        </record>
+        <record id="reward_tree" model="esg.reward">
+            <field name="name">Plant a Tree in Your Name</field>
+            <field name="description">We plant a tree on your behalf.</field>
+            <field name="points_required">30</field>
+            <field name="stock_qty">20</field>
+        </record>
+        <record id="reward_voucher" model="esg.reward">
+            <field name="name">Eco Store Voucher</field>
+            <field name="description">$25 voucher for sustainable products.</field>
+            <field name="points_required">200</field>
+            <field name="stock_qty">5</field>
+        </record>
+        <record id="reward_dayoff" model="esg.reward">
+            <field name="name">Extra Day Off</field>
+            <field name="description">One additional paid day off.</field>
+            <field name="points_required">500</field>
+            <field name="stock_qty">3</field>
+        </record>
+        <record id="reward_lunch" model="esg.reward">
+            <field name="name">Team Lunch (Sold Out)</field>
+            <field name="description">Out of stock — demonstrates redemption blocking.</field>
+            <field name="points_required">100</field>
+            <field name="stock_qty">0</field>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- CSR activities + participations                               -->
+        <!-- ============================================================ -->
+        <record id="csr_cleanup" model="esg.csr.activity">
+            <field name="name">River Cleanup Day</field>
+            <field name="category_id" ref="ecosphere.category_csr_environment"/>
+            <field name="department_id" ref="dept_ops"/>
+            <field name="date" eval="datetime.today() - relativedelta(days=8)"/>
+            <field name="location">Riverside Park</field>
+            <field name="points">40</field>
+            <field name="state">closed</field>
+        </record>
+        <record id="csr_foodbank" model="esg.csr.activity">
+            <field name="name">Food Bank Volunteering</field>
+            <field name="category_id" ref="ecosphere.category_csr_community"/>
+            <field name="department_id" ref="dept_sales"/>
+            <field name="date" eval="datetime.today() - relativedelta(days=3)"/>
+            <field name="location">City Food Bank</field>
+            <field name="points">20</field>
+            <field name="state">open</field>
+        </record>
+        <record id="csr_teaching" model="esg.csr.activity">
+            <field name="name">STEM Teaching Program</field>
+            <field name="category_id" ref="ecosphere.category_csr_education"/>
+            <field name="department_id" ref="dept_sustain"/>
+            <field name="date" eval="datetime.today() - relativedelta(days=1)"/>
+            <field name="location">Local High School</field>
+            <field name="points">25</field>
+            <field name="state">open</field>
+        </record>
+
+        <record id="part_cleanup_1" model="esg.participation">
+            <field name="employee_id" ref="emp1"/>
+            <field name="activity_id" ref="csr_cleanup"/>
+            <field name="approval_status">approved</field>
+            <field name="points_earned">40</field>
+            <field name="completion_date" eval="datetime.today() - relativedelta(days=8)"/>
+        </record>
+        <record id="part_cleanup_2" model="esg.participation">
+            <field name="employee_id" ref="emp2"/>
+            <field name="activity_id" ref="csr_cleanup"/>
+            <field name="approval_status">approved</field>
+            <field name="points_earned">40</field>
+            <field name="completion_date" eval="datetime.today() - relativedelta(days=8)"/>
+        </record>
+        <record id="part_cleanup_3" model="esg.participation">
+            <field name="employee_id" ref="emp3"/>
+            <field name="activity_id" ref="csr_cleanup"/>
+            <field name="approval_status">pending</field>
+        </record>
+        <record id="part_foodbank_1" model="esg.participation">
+            <field name="employee_id" ref="emp4"/>
+            <field name="activity_id" ref="csr_foodbank"/>
+            <field name="approval_status">approved</field>
+            <field name="points_earned">20</field>
+            <field name="completion_date" eval="datetime.today() - relativedelta(days=3)"/>
+        </record>
+        <record id="part_foodbank_2" model="esg.participation">
+            <field name="employee_id" ref="emp5"/>
+            <field name="activity_id" ref="csr_foodbank"/>
+            <field name="approval_status">approved</field>
+            <field name="points_earned">20</field>
+            <field name="completion_date" eval="datetime.today() - relativedelta(days=3)"/>
+        </record>
+        <record id="part_teaching_1" model="esg.participation">
+            <field name="employee_id" ref="emp7"/>
+            <field name="activity_id" ref="csr_teaching"/>
+            <field name="approval_status">approved</field>
+            <field name="points_earned">25</field>
+            <field name="completion_date" eval="datetime.today() - relativedelta(days=1)"/>
+        </record>
+        <record id="part_teaching_2" model="esg.participation">
+            <field name="employee_id" ref="emp8"/>
+            <field name="activity_id" ref="csr_teaching"/>
+            <field name="approval_status">pending</field>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- Challenges + participations (different states)                -->
+        <!-- ============================================================ -->
+        <record id="ch_bike" model="esg.challenge">
+            <field name="title">Bike to Work Week</field>
+            <field name="category_id" ref="ecosphere.category_challenge_mobility"/>
+            <field name="xp">50</field>
+            <field name="difficulty">medium</field>
+            <field name="evidence_required">True</field>
+            <field name="deadline" eval="datetime.today() + relativedelta(days=10)"/>
+            <field name="state">active</field>
+        </record>
+        <record id="ch_paperless" model="esg.challenge">
+            <field name="title">Go Paperless Challenge</field>
+            <field name="category_id" ref="ecosphere.category_challenge_waste"/>
+            <field name="xp">40</field>
+            <field name="difficulty">easy</field>
+            <field name="evidence_required">False</field>
+            <field name="deadline" eval="datetime.today() + relativedelta(days=5)"/>
+            <field name="state">under_review</field>
+        </record>
+        <record id="ch_lights" model="esg.challenge">
+            <field name="title">Switch Off the Lights</field>
+            <field name="category_id" ref="ecosphere.category_challenge_energy"/>
+            <field name="xp">60</field>
+            <field name="difficulty">hard</field>
+            <field name="evidence_required">False</field>
+            <field name="deadline" eval="datetime.today() - relativedelta(days=2)"/>
+            <field name="state">completed</field>
+        </record>
+        <record id="ch_draft" model="esg.challenge">
+            <field name="title">Zero-Waste Lunch (Draft)</field>
+            <field name="category_id" ref="ecosphere.category_challenge_waste"/>
+            <field name="xp">30</field>
+            <field name="difficulty">easy</field>
+            <field name="state">draft</field>
+        </record>
+
+        <record id="chpart_bike_1" model="esg.challenge.participation">
+            <field name="challenge_id" ref="ch_bike"/>
+            <field name="employee_id" ref="emp1"/>
+            <field name="progress">100</field>
+            <field name="approval_status">approved</field>
+            <field name="xp_awarded">50</field>
+        </record>
+        <record id="chpart_bike_2" model="esg.challenge.participation">
+            <field name="challenge_id" ref="ch_bike"/>
+            <field name="employee_id" ref="emp4"/>
+            <field name="progress">60</field>
+            <field name="approval_status">pending</field>
+        </record>
+        <record id="chpart_paperless_1" model="esg.challenge.participation">
+            <field name="challenge_id" ref="ch_paperless"/>
+            <field name="employee_id" ref="emp2"/>
+            <field name="progress">100</field>
+            <field name="approval_status">approved</field>
+            <field name="xp_awarded">40</field>
+        </record>
+        <record id="chpart_lights_1" model="esg.challenge.participation">
+            <field name="challenge_id" ref="ch_lights"/>
+            <field name="employee_id" ref="emp1"/>
+            <field name="progress">100</field>
+            <field name="approval_status">approved</field>
+            <field name="xp_awarded">60</field>
+        </record>
+        <record id="chpart_lights_2" model="esg.challenge.participation">
+            <field name="challenge_id" ref="ch_lights"/>
+            <field name="employee_id" ref="emp7"/>
+            <field name="progress">100</field>
+            <field name="approval_status">approved</field>
+            <field name="xp_awarded">60</field>
+        </record>
+        <record id="chpart_lights_3" model="esg.challenge.participation">
+            <field name="challenge_id" ref="ch_lights"/>
+            <field name="employee_id" ref="emp8"/>
+            <field name="progress">100</field>
+            <field name="approval_status">approved</field>
+            <field name="xp_awarded">60</field>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- Audits + compliance issues                                    -->
+        <!-- ============================================================ -->
+        <record id="audit_env" model="esg.audit">
+            <field name="title">Q2 Environmental Audit</field>
+            <field name="audit_type">env</field>
+            <field name="department_id" ref="dept_ops"/>
+            <field name="auditor_id" ref="user_esg_manager"/>
+            <field name="planned_date" eval="datetime.today() - relativedelta(days=15)"/>
+            <field name="state">done</field>
+        </record>
+        <record id="audit_gov" model="esg.audit">
+            <field name="title">Governance Compliance Audit</field>
+            <field name="audit_type">gov</field>
+            <field name="department_id" ref="dept_sustain"/>
+            <field name="auditor_id" ref="user_esg_manager"/>
+            <field name="planned_date" eval="datetime.today() - relativedelta(days=5)"/>
+            <field name="state">in_progress</field>
+        </record>
+
+        <record id="ci_1" model="esg.compliance.issue">
+            <field name="title">Waste segregation not followed</field>
+            <field name="audit_id" ref="audit_env"/>
+            <field name="severity">high</field>
+            <field name="owner_id" ref="base.user_admin"/>
+            <field name="due_date" eval="datetime.today() - relativedelta(days=5)"/>
+            <field name="state">open</field>
+        </record>
+        <record id="ci_2" model="esg.compliance.issue">
+            <field name="title">Hazardous material storage breach</field>
+            <field name="audit_id" ref="audit_env"/>
+            <field name="severity">critical</field>
+            <field name="owner_id" ref="user_esg_manager"/>
+            <field name="due_date" eval="datetime.today() + relativedelta(days=10)"/>
+            <field name="state">open</field>
+        </record>
+        <record id="ci_3" model="esg.compliance.issue">
+            <field name="title">Missing supplier code of conduct</field>
+            <field name="audit_id" ref="audit_gov"/>
+            <field name="severity">medium</field>
+            <field name="owner_id" ref="base.user_admin"/>
+            <field name="due_date" eval="datetime.today() + relativedelta(days=5)"/>
+            <field name="state">in_progress</field>
+        </record>
+        <record id="ci_4" model="esg.compliance.issue">
+            <field name="title">Outdated data retention record</field>
+            <field name="audit_id" ref="audit_gov"/>
+            <field name="severity">low</field>
+            <field name="owner_id" ref="base.user_admin"/>
+            <field name="due_date" eval="datetime.today() - relativedelta(days=20)"/>
+            <field name="state">open</field>
+        </record>
+        <record id="ci_5" model="esg.compliance.issue">
+            <field name="title">Fire extinguisher check overdue</field>
+            <field name="audit_id" ref="audit_env"/>
+            <field name="severity">low</field>
+            <field name="owner_id" ref="base.user_admin"/>
+            <field name="due_date" eval="datetime.today() + relativedelta(days=15)"/>
+            <field name="state">resolved</field>
+        </record>
+
+        <!-- ============================================================ -->
+        <!-- Carbon transactions (~15, across 2 months, confirmed)         -->
+        <!-- ============================================================ -->
+        <record id="ct_1" model="esg.carbon.transaction">
+            <field name="date" eval="datetime.today() - relativedelta(days=2)"/>
+            <field name="department_id" ref="dept_ops"/>
+            <field name="emission_factor_id" ref="ef_electricity"/>
+            <field name="source_model">manual</field>
+            <field name="quantity">1200</field>
+            <field name="state">confirmed</field>
+        </record>
+        <record id="ct_2" model="esg.carbon.transaction">
+            <field name="date" eval="datetime.today() - relativedelta(days=4)"/>
+            <field name="department_id" ref="dept_ops"/>
+            <field name="emission_factor_id" ref="ef_fleet"/>
+            <field name="source_model">fleet_fuel</field>
+            <field name="quantity">150</field>
+            <field name="state">confirmed</field>
+        </record>
+        <record id="ct_3" model="esg.carbon.transaction">
+            <field name="date" eval="datetime.today() - relativedelta(days=6)"/>
+            <field name="department_id" ref="dept_sales"/>
+            <field name="emission_factor_id" ref="ef_expense"/>
+            <field name="source_model">expense</field>
+            <field name="quantity">800</field>
+            <field name="state">confirmed</field>
+        </record>
+        <record id="ct_4" model="esg.carbon.transaction">
+            <field name="date" eval="datetime.today() - relativedelta(days=9)"/>
+            <field name="department_id" ref="dept_sales"/>
+            <field name="emission_factor_id" ref="ef_purchase"/>
+            <field name="source_model">purchase</field>
+            <field name="quantity">40</field>
+            <field name="state">confirmed</field>
+        </record>
+        <record id="ct_5" model="esg.carbon.transaction">
+            <field name="date" eval="datetime.today() - relativedelta(days=11)"/>
+            <field name="department_id" ref="dept_sustain"/>
+            <field name="emission_factor_id" ref="ef_electricity"/>
+            <field name="source_model">manual</field>
+            <field name="quantity">300</field>
+            <field name="state">confirmed</field>
+        </record>
+        <record id="ct_6" model="esg.carbon.transaction">
+            <field name="date" eval="datetime.today() - relativedelta(days=13)"/>
+            <field name="department_id" ref="dept_ops"/>
+            <field name="emission_factor_id" ref="ef_purchase"/>
+            <field name="source_model">purchase</field>
+            <field name="quantity">60</field>
+            <field name="state">confirmed</field>
+        </record>
+        <record id="ct_7" model="esg.carbon.transaction">
+            <field name="date" eval="datetime.today() - relativedelta(days=16)"/>
+            <field name="department_id" ref="dept_sales"/>
+            <field name="emission_factor_id" ref="ef_fleet"/>
+            <field name="source_model">fleet_fuel</field>
+            <field name="quantity">90</field>
+            <field name="state">confirmed</field>
+        </record>
+        <record id="ct_8" model="esg.carbon.transaction">
+            <field name="date" eval="datetime.today() - relativedelta(days=20)"/>
+            <field name="department_id" ref="dept_sustain"/>
+            <field name="emission_factor_id" ref="ef_expense"/>
+            <field name="source_model">expense</field>
+            <field name="quantity">250</field>
+            <field name="state">confirmed</field>
+        </record>
+        <record id="ct_9" model="esg.carbon.transaction">
+            <field name="date" eval="datetime.today() - relativedelta(days=35)"/>
+            <field name="department_id" ref="dept_ops"/>
+            <field name="emission_factor_id" ref="ef_electricity"/>
+            <field name="source_model">manual</field>
+            <field name="quantity">1400</field>
+            <field name="state">confirmed</field>
+        </record>
+        <record id="ct_10" model="esg.carbon.transaction">
+            <field name="date" eval="datetime.today() - relativedelta(days=38)"/>
+            <field name="department_id" ref="dept_ops"/>
+            <field name="emission_factor_id" ref="ef_fleet"/>
+            <field name="source_model">fleet_fuel</field>
+            <field name="quantity">170</field>
+            <field name="state">confirmed</field>
+        </record>
+        <record id="ct_11" model="esg.carbon.transaction">
+            <field name="date" eval="datetime.today() - relativedelta(days=41)"/>
+            <field name="department_id" ref="dept_sales"/>
+            <field name="emission_factor_id" ref="ef_expense"/>
+            <field name="source_model">expense</field>
+            <field name="quantity">700</field>
+            <field name="state">confirmed</field>
+        </record>
+        <record id="ct_12" model="esg.carbon.transaction">
+            <field name="date" eval="datetime.today() - relativedelta(days=45)"/>
+            <field name="department_id" ref="dept_sales"/>
+            <field name="emission_factor_id" ref="ef_purchase"/>
+            <field name="source_model">purchase</field>
+            <field name="quantity">55</field>
+            <field name="state">confirmed</field>
+        </record>
+        <record id="ct_13" model="esg.carbon.transaction">
+            <field name="date" eval="datetime.today() - relativedelta(days=48)"/>
+            <field name="department_id" ref="dept_sustain"/>
+            <field name="emission_factor_id" ref="ef_electricity"/>
+            <field name="source_model">manual</field>
+            <field name="quantity">280</field>
+            <field name="state">confirmed</field>
+        </record>
+        <record id="ct_14" model="esg.carbon.transaction">
+            <field name="date" eval="datetime.today() - relativedelta(days=52)"/>
+            <field name="department_id" ref="dept_ops"/>
+            <field name="emission_factor_id" ref="ef_purchase"/>
+            <field name="source_model">purchase</field>
+            <field name="quantity">45</field>
+            <field name="state">confirmed</field>
+        </record>
+        <record id="ct_15" model="esg.carbon.transaction">
+            <field name="date" eval="datetime.today() - relativedelta(days=55)"/>
+            <field name="department_id" ref="dept_sustain"/>
+            <field name="emission_factor_id" ref="ef_fleet"/>
+            <field name="source_model">fleet_fuel</field>
+            <field name="quantity">80</field>
+            <field name="state">confirmed</field>
+        </record>
+
+        <!-- A few pre-acknowledged policy records so governance scores vary -->
+        <record id="ack_env_emp1" model="esg.policy.acknowledgement">
+            <field name="policy_id" ref="policy_env"/>
+            <field name="employee_id" ref="emp1"/>
+            <field name="state">acknowledged</field>
+            <field name="acknowledged_date" eval="datetime.today() - relativedelta(days=7)"/>
+        </record>
+        <record id="ack_gov_emp7" model="esg.policy.acknowledgement">
+            <field name="policy_id" ref="policy_gov"/>
+            <field name="employee_id" ref="emp7"/>
+            <field name="state">acknowledged</field>
+            <field name="acknowledged_date" eval="datetime.today() - relativedelta(days=4)"/>
+        </record>
+
+    </data>
+
+    <!-- Derived data: compute XP/badges, create pending acknowledgements,
+         and roll up department scores so the dashboard looks complete. -->
+    <function model="esg.policy" name="_cron_policy_reminders"/>
+    <function model="hr.employee" name="_cron_recompute_gamification"/>
+    <function model="esg.department.score" name="_recompute_scores"/>
+
+</odoo>
