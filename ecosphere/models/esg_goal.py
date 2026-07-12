@@ -31,6 +31,11 @@ class EsgGoal(models.Model):
     ], default='draft', tracking=True)
     active = fields.Boolean(default=True)
 
+    _target_value_positive = models.Constraint(
+        'CHECK(target_value >= 0)',
+        'The goal target value cannot be negative.',
+    )
+
     @api.depends('target_type', 'target_value', 'department_id')
     def _compute_progress(self):
         Carbon = self.env['esg.carbon.transaction']

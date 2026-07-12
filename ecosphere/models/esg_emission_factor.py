@@ -29,6 +29,11 @@ class EsgEmissionFactor(models.Model):
         'res.company', default=lambda self: self.env.company)
     active = fields.Boolean(default=True)
 
+    _factor_value_positive = models.Constraint(
+        'CHECK(factor_value >= 0)',
+        'The emission factor value cannot be negative.',
+    )
+
     @api.depends('name', 'unit')
     def _compute_display_name(self):
         for record in self:
