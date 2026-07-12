@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_esg_audit_list" model="ir.ui.view">
+        <field name="name">esg.audit.list</field>
+        <field name="model">esg.audit</field>
+        <field name="arch" type="xml">
+            <list string="Audits">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="audit_type"/>
+                <field name="department_id"/>
+                <field name="auditor_id"/>
+                <field name="planned_date"/>
+                <field name="finding_count"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'done'"
+                       decoration-info="state == 'in_progress'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_esg_audit_form" model="ir.ui.view">
+        <field name="name">esg.audit.form</field>
+        <field name="model">esg.audit</field>
+        <field name="arch" type="xml">
+            <form string="Audit">
+                <header>
+                    <button name="action_start" type="object" string="Start"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_done" type="object" string="Mark Done"
+                            class="btn-primary" invisible="state != 'in_progress'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state in ('done', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_findings" type="object"
+                                class="oe_stat_button" icon="fa-exclamation-triangle">
+                            <field name="finding_count" widget="statinfo" string="Findings"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h2><field name="name" readonly="1"/></h2>
+                        <label for="title"/>
+                        <h1><field name="title" placeholder="Audit title"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="audit_type"/>
+                            <field name="department_id"/>
+                        </group>
+                        <group>
+                            <field name="auditor_id"/>
+                            <field name="planned_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Findings">
+                            <field name="finding_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="severity" widget="badge"/>
+                                    <field name="owner_id"/>
+                                    <field name="due_date"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Summary">
+                            <field name="summary"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_esg_audit" model="ir.actions.act_window">
+        <field name="name">Audits</field>
+        <field name="res_model">esg.audit</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>
