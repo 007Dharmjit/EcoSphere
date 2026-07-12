@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_esg_policy_list" model="ir.ui.view">
+        <field name="name">esg.policy.list</field>
+        <field name="model">esg.policy</field>
+        <field name="arch" type="xml">
+            <list string="Policies">
+                <field name="name"/>
+                <field name="category"/>
+                <field name="effective_date"/>
+                <field name="requires_acknowledgement"/>
+                <field name="ack_rate" widget="progressbar"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_esg_policy_form" model="ir.ui.view">
+        <field name="name">esg.policy.form</field>
+        <field name="model">esg.policy</field>
+        <field name="arch" type="xml">
+            <form string="Policy">
+                <header>
+                    <button name="action_request_acknowledgement" type="object"
+                            string="Request Acknowledgement" class="btn-primary"
+                            invisible="not requires_acknowledgement"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Policy name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="category"/>
+                            <field name="effective_date"/>
+                        </group>
+                        <group>
+                            <field name="requires_acknowledgement"/>
+                            <field name="ack_rate" widget="progressbar"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Document">
+                        <field name="attachment" filename="attachment_filename"/>
+                        <field name="attachment_filename" invisible="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description"/>
+                        </page>
+                        <page string="Acknowledgements">
+                            <field name="acknowledgement_ids">
+                                <list>
+                                    <field name="employee_id"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="acknowledged_date"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_esg_policy" model="ir.actions.act_window">
+        <field name="name">Policies</field>
+        <field name="res_model">esg.policy</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

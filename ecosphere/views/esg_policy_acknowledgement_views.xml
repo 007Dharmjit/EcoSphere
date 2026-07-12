@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_esg_policy_ack_list" model="ir.ui.view">
+        <field name="name">esg.policy.acknowledgement.list</field>
+        <field name="model">esg.policy.acknowledgement</field>
+        <field name="arch" type="xml">
+            <list string="Policy Acknowledgements">
+                <field name="policy_id"/>
+                <field name="employee_id"/>
+                <field name="acknowledged_date"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'acknowledged'"
+                       decoration-warning="state == 'pending'"/>
+                <button name="action_acknowledge" type="object" string="Acknowledge"
+                        icon="fa-check" invisible="state == 'acknowledged'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_esg_policy_ack_form" model="ir.ui.view">
+        <field name="name">esg.policy.acknowledgement.form</field>
+        <field name="model">esg.policy.acknowledgement</field>
+        <field name="arch" type="xml">
+            <form string="Policy Acknowledgement">
+                <header>
+                    <button name="action_acknowledge" type="object" string="Acknowledge"
+                            class="btn-primary" invisible="state == 'acknowledged'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="policy_id"/>
+                        <field name="employee_id"/>
+                        <field name="acknowledged_date"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_esg_policy_acknowledgement" model="ir.actions.act_window">
+        <field name="name">Policy Acknowledgements</field>
+        <field name="res_model">esg.policy.acknowledgement</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>
