@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Root -->
+    <menuitem id="menu_ecosphere_root" name="EcoSphere" sequence="10"
+              web_icon="ecosphere,static/description/icon.png"/>
+
+    <!-- ============ Environmental ============ -->
+    <menuitem id="menu_esg_environmental" name="Environmental"
+              parent="menu_ecosphere_root" sequence="20"
+              groups="group_ecosphere_manager"/>
+    <menuitem id="menu_esg_carbon_transaction" name="Carbon Transactions"
+              parent="menu_esg_environmental" action="action_esg_carbon_transaction" sequence="10"/>
+    <menuitem id="menu_esg_goal" name="Sustainability Goals"
+              parent="menu_esg_environmental" action="action_esg_goal" sequence="20"/>
+
+    <!-- ============ Social ============ -->
+    <menuitem id="menu_esg_social" name="Social"
+              parent="menu_ecosphere_root" sequence="30"
+              groups="group_ecosphere_manager"/>
+    <menuitem id="menu_esg_csr_activity" name="CSR Activities"
+              parent="menu_esg_social" action="action_esg_csr_activity" sequence="10"/>
+    <menuitem id="menu_esg_participation" name="Participations"
+              parent="menu_esg_social" action="action_esg_participation" sequence="20"/>
+
+    <!-- ============ Governance ============ -->
+    <menuitem id="menu_esg_governance" name="Governance"
+              parent="menu_ecosphere_root" sequence="40"
+              groups="group_ecosphere_manager"/>
+    <menuitem id="menu_esg_policy" name="Policies"
+              parent="menu_esg_governance" action="action_esg_policy" sequence="10"/>
+    <menuitem id="menu_esg_policy_ack" name="Policy Acknowledgements"
+              parent="menu_esg_governance" action="action_esg_policy_acknowledgement" sequence="20"/>
+    <menuitem id="menu_esg_audit" name="Audits"
+              parent="menu_esg_governance" action="action_esg_audit" sequence="30"/>
+    <menuitem id="menu_esg_compliance_issue" name="Compliance Issues"
+              parent="menu_esg_governance" action="action_esg_compliance_issue" sequence="40"/>
+
+    <!-- ============ Gamification ============ -->
+    <menuitem id="menu_esg_gamification" name="Gamification"
+              parent="menu_ecosphere_root" sequence="50"
+              groups="group_ecosphere_manager"/>
+    <menuitem id="menu_esg_challenge" name="Challenges"
+              parent="menu_esg_gamification" action="action_esg_challenge" sequence="10"/>
+    <menuitem id="menu_esg_challenge_participation" name="Challenge Participations"
+              parent="menu_esg_gamification" action="action_esg_challenge_participation" sequence="20"/>
+    <menuitem id="menu_esg_badge" name="Badges"
+              parent="menu_esg_gamification" action="action_esg_badge" sequence="30"/>
+    <menuitem id="menu_esg_reward" name="Rewards"
+              parent="menu_esg_gamification" action="action_esg_reward" sequence="40"/>
+    <menuitem id="menu_esg_redemption" name="Redemptions"
+              parent="menu_esg_gamification" action="action_esg_reward_redemption" sequence="50"/>
+    <menuitem id="menu_esg_leaderboard" name="Leaderboard"
+              parent="menu_esg_gamification" action="action_esg_leaderboard" sequence="60"/>
+
+    <!-- ============ My ESG (employees) ============ -->
+    <menuitem id="menu_esg_my" name="My ESG"
+              parent="menu_ecosphere_root" sequence="60"
+              groups="group_ecosphere_employee"/>
+    <menuitem id="menu_esg_my_participation" name="My Participations"
+              parent="menu_esg_my" action="action_esg_my_participation" sequence="10"/>
+    <menuitem id="menu_esg_my_challenge" name="My Challenges"
+              parent="menu_esg_my" action="action_esg_my_challenge" sequence="20"/>
+    <menuitem id="menu_esg_reward_catalog" name="Rewards Catalog"
+              parent="menu_esg_my" action="action_esg_reward_catalog" sequence="30"/>
+    <menuitem id="menu_esg_my_redemption" name="My Redemptions"
+              parent="menu_esg_my" action="action_esg_my_redemption" sequence="40"/>
+    <menuitem id="menu_esg_my_leaderboard" name="Leaderboard"
+              parent="menu_esg_my" action="action_esg_leaderboard" sequence="50"/>
+
+    <!-- ============ Reporting ============ -->
+    <menuitem id="menu_esg_reporting" name="Reporting"
+              parent="menu_ecosphere_root" sequence="70"
+              groups="group_ecosphere_manager"/>
+    <menuitem id="menu_esg_department_score" name="Department Scores"
+              parent="menu_esg_reporting" action="action_esg_department_score" sequence="10"/>
+    <menuitem id="menu_esg_carbon_analysis" name="Carbon Analysis"
+              parent="menu_esg_reporting" action="action_esg_carbon_analysis" sequence="20"/>
+    <menuitem id="menu_esg_participation_analysis" name="Participation Analysis"
+              parent="menu_esg_reporting" action="action_esg_participation_analysis" sequence="30"/>
+    <menuitem id="menu_esg_compliance_analysis" name="Compliance Analysis"
+              parent="menu_esg_reporting" action="action_esg_compliance_analysis" sequence="40"/>
+
+    <!-- ============ Configuration ============ -->
+    <menuitem id="menu_esg_config" name="Configuration"
+              parent="menu_ecosphere_root" sequence="80"
+              groups="group_ecosphere_admin"/>
+    <menuitem id="menu_esg_config_department" name="Departments"
+              parent="menu_esg_config" action="action_esg_department" sequence="10"/>
+    <menuitem id="menu_esg_config_category" name="Categories"
+              parent="menu_esg_config" action="action_esg_category" sequence="20"/>
+    <menuitem id="menu_esg_config_emission_factor" name="Emission Factors"
+              parent="menu_esg_config" action="action_esg_emission_factor" sequence="30"/>
+    <menuitem id="menu_esg_config_product_profile" name="Product ESG Profiles"
+              parent="menu_esg_config" action="action_esg_product_profile" sequence="40"/>
+    <menuitem id="menu_esg_config_settings" name="Settings"
+              parent="menu_esg_config" action="action_esg_config_settings" sequence="50"/>
+
+</odoo>
