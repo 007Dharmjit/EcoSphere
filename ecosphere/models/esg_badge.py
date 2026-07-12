@@ -25,6 +25,11 @@ class EsgBadge(models.Model):
         compute='_compute_holder_count', string='# Holders')
     active = fields.Boolean(default=True)
 
+    _rule_value_positive = models.Constraint(
+        'CHECK(rule_value >= 0)',
+        'The unlock rule value cannot be negative.',
+    )
+
     def _compute_holder_count(self):
         for badge in self:
             badge.holder_count = len(badge.employee_ids)

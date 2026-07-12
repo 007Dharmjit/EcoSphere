@@ -40,6 +40,11 @@ class EsgChallenge(models.Model):
         compute='_compute_participation_count', string='# Participations')
     active = fields.Boolean(default=True)
 
+    _xp_positive = models.Constraint(
+        'CHECK(xp >= 0)',
+        'Challenge XP cannot be negative.',
+    )
+
     @api.depends('participation_ids')
     def _compute_participation_count(self):
         for challenge in self:

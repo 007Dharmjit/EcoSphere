@@ -19,6 +19,16 @@ class EsgReward(models.Model):
         'esg.reward.redemption', 'reward_id', string='Redemptions')
     active = fields.Boolean(default=True)
 
+    # Data-integrity guards enforced at the database level.
+    _points_required_positive = models.Constraint(
+        'CHECK(points_required >= 0)',
+        'The points required for a reward cannot be negative.',
+    )
+    _stock_qty_positive = models.Constraint(
+        'CHECK(stock_qty >= 0)',
+        'Reward stock cannot be negative.',
+    )
+
     @api.depends('stock_qty')
     def _compute_available(self):
         for reward in self:
@@ -27,13 +37,19 @@ class EsgReward(models.Model):
     def action_redeem(self):
         """Redeem this reward for the current user's employee.
 
-        Blocks unless stock is available AND the employee has enough points;
-        atomically decrements stock, creates a redemption and deducts points.
+        Blocks unless the reward is active, in stock, and the employee has
+        enough points; then atomically decrements stock, creates a redemption
+        and deducts points. Any failed pre-condition raises a clear UserError.
         """
         self.ensure_one()
         employee = self.env.user.employee_id
         if not employee:
-            raise UserError(_("Your user is not linked to an employee record."))
+            raise UserError(_(
+                "Your user is not linked to an employee record, so you cannot "
+                "redeem rewards. Ask an administrator to link your user to an "
+                "employee."))
+        if not self.active:
+            raise UserError(_("The reward '%s' is no longer available.", self.name))
         if self.stock_qty <= 0:
             raise UserError(_("'%s' is out of stock.", self.name))
         if employee.esg_points_available < self.points_required:
