@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Editors / IDEs
+.idea/
+.vscode/
+
+# Node (agent-skills tooling — never commit these)
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project instructions / lessons log — kept local, not pushed to the public repo
+CLAUDE.md
