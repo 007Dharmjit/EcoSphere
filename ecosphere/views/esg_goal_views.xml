@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_esg_goal_list" model="ir.ui.view">
+        <field name="name">esg.goal.list</field>
+        <field name="model">esg.goal</field>
+        <field name="arch" type="xml">
+            <list string="Goals" decoration-success="state == 'achieved'" decoration-danger="state == 'missed'">
+                <field name="name"/>
+                <field name="department_id"/>
+                <field name="target_type"/>
+                <field name="target_value"/>
+                <field name="unit"/>
+                <field name="progress" widget="progressbar"/>
+                <field name="deadline"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'achieved'"
+                       decoration-warning="state == 'active'"
+                       decoration-danger="state == 'missed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_esg_goal_form" model="ir.ui.view">
+        <field name="name">esg.goal.form</field>
+        <field name="model">esg.goal</field>
+        <field name="arch" type="xml">
+            <form string="Goal">
+                <header>
+                    <button name="action_activate" type="object" string="Activate"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_mark_achieved" type="object" string="Mark Achieved"
+                            invisible="state != 'active'"/>
+                    <button name="action_mark_missed" type="object" string="Mark Missed"
+                            invisible="state != 'active'"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft"
+                            invisible="state in ('draft',)"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,achieved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Goal name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="department_id"/>
+                            <field name="target_type"/>
+                            <field name="target_value"/>
+                            <field name="unit"/>
+                        </group>
+                        <group>
+                            <field name="deadline"/>
+                            <field name="current_value"/>
+                            <field name="progress" widget="progressbar"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_esg_goal" model="ir.actions.act_window">
+        <field name="name">Sustainability Goals</field>
+        <field name="res_model">esg.goal</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>
