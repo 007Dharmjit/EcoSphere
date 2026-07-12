@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Default CSR activity categories -->
+        <record id="category_csr_environment" model="esg.category">
+            <field name="name">Environmental</field>
+            <field name="type">csr</field>
+        </record>
+        <record id="category_csr_community" model="esg.category">
+            <field name="name">Community Outreach</field>
+            <field name="type">csr</field>
+        </record>
+        <record id="category_csr_education" model="esg.category">
+            <field name="name">Education</field>
+            <field name="type">csr</field>
+        </record>
+        <record id="category_csr_health" model="esg.category">
+            <field name="name">Health &amp; Wellbeing</field>
+            <field name="type">csr</field>
+        </record>
+
+        <!-- Default challenge categories -->
+        <record id="category_challenge_energy" model="esg.category">
+            <field name="name">Energy Saving</field>
+            <field name="type">challenge</field>
+        </record>
+        <record id="category_challenge_waste" model="esg.category">
+            <field name="name">Waste Reduction</field>
+            <field name="type">challenge</field>
+        </record>
+        <record id="category_challenge_mobility" model="esg.category">
+            <field name="name">Sustainable Mobility</field>
+            <field name="type">challenge</field>
+        </record>
+
+    </data>
+</odoo>
